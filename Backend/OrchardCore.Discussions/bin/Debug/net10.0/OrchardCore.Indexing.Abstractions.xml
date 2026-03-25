@@ -1,0 +1,436 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OrchardCore.Indexing.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="P:OrchardCore.Indexing.BuildDocumentIndexContext.AdditionalProperties">
+            <summary>
+            Provides a dictionary to store additional data that can be used by index providers.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.ContentFieldIndexHandler`1">
+            <summary>
+            An implementation of <see cref="T:OrchardCore.Indexing.ContentFieldIndexHandler`1"/> is able to take part in the rendering of
+            a <see typeparamref="TField"/> instance.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.ContentItemDocumentIndex">
+            <summary>
+            Represents a document index for a content item, which includes the content item ID and version ID.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.ContentPartIndexHandler`1">
+            <summary>
+            An implementation of <see cref="T:OrchardCore.Indexing.ContentPartIndexHandler`1"/> is able to take part in the rendering of
+            a <see typeparamref="TPart"/> instance.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.DocumentIndex">
+            <summary>
+            Represents a document index that can be used to store various types of indexed data.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.DocumentIndexOptions">
+            <summary>
+            Store means that the value will be stored in the index.
+            Keyword means that the value will be indexed and tokenized as a single term. See Lucene StringField.
+            We should use keyword and store options together for technical values. This way it will be using a StringField but also be stored.
+            Stored and Keyword are not the same.
+            If you absolutely need to only store the original value of a field then you should use a Lucene StoredField.
+            See Elasticsearch documentation : <see href="https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-store.html#mapping-store"/>.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.IContentFieldIndexHandler">
+            <summary>
+            An implementation of <see cref="T:OrchardCore.Indexing.IContentFieldIndexHandler"/> is able to take part in the rendering of
+            a <see cref="T:OrchardCore.ContentManagement.ContentField"/> instance.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.IContentIndexSettings">
+            <summary>
+            Represents the indexing settings for a content part or a field.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.IContentPartIndexHandler">
+            <summary>
+            An implementation of <see cref="T:OrchardCore.Indexing.IContentPartIndexHandler"/> is able to take part in the rendering of
+            a <see cref="T:OrchardCore.ContentManagement.ContentPart"/> instance.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.IDocumentIndexHandler">
+            <summary>
+            An implementation of <see cref="T:OrchardCore.Indexing.IDocumentIndexHandler"/> can provide property values for an index document.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexEvents.RemovingAsync(OrchardCore.Indexing.Models.IndexRemoveContext)">
+            <summary>
+            This event is invoked before removing an existing that already exists. 
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexEvents.RemovedAsync(OrchardCore.Indexing.Models.IndexRemoveContext)">
+            <summary>
+            This event is invoked after the index is removed.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexEvents.RebuildingAsync(OrchardCore.Indexing.Models.IndexRebuildContext)">
+            <summary>
+            This event is invoked before the index is rebuilt.
+            If the rebuild deletes the index and create a new one, other events like Removing, Removed, Creating, or Created should not be invoked.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexEvents.RebuiltAsync(OrchardCore.Indexing.Models.IndexRebuildContext)">
+            <summary>
+            This event is invoked after the index is rebuilt.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexEvents.CreatingAsync(OrchardCore.Indexing.Models.IndexCreateContext)">
+            <summary>
+            This event is invoked before the index is created.
+            </summary>
+            <param name="context"></param>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexEvents.CreatedAsync(OrchardCore.Indexing.Models.IndexCreateContext)">
+            <summary>
+            This event is invoked after the index is created.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Indexing.IIndexingTaskManager">
+            <summary>
+            Provides services to create and retrieve <see cref="T:OrchardCore.Indexing.RecordIndexingTask"/> instances.
+            It is used by indexers to track all content items that have to be indexed or re-indexed.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexingTaskManager.GetIndexingTasksAsync(System.Int64,System.Int32,System.String)">
+            <summary>
+            Returns a page of <see cref="T:OrchardCore.Indexing.RecordIndexingTask"/>.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexingTaskManager.CreateTaskAsync(OrchardCore.Indexing.Models.CreateIndexingTaskContext)">
+            <summary>
+            Creates a new <see cref="T:OrchardCore.Indexing.RecordIndexingTask"/>.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileHandler.SynchronizedAsync(OrchardCore.Indexing.Models.IndexProfileSynchronizedContext)">
+            <summary>
+            Invoked when an <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> has been synchronized.
+            </summary>
+            <param name="context">The context containing the synchronized <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/>.</param>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileHandler.ResetAsync(OrchardCore.Indexing.Models.IndexProfileResetContext)">
+            <summary>
+            Invoked when an <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> needs to be reset.
+            </summary>
+            <param name="context">The context containing the <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> to reset.</param>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileHandler.ExportingAsync(OrchardCore.Indexing.Models.IndexProfileExportingContext)">
+            <summary>
+            Invoked when an <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> is being exported.
+            </summary>
+            <param name="context">The context containing the <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> to export.</param>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.FindByIdAsync(System.String)">
+            <summary>
+            Asynchronously retrieves a model by its unique identifier.
+            </summary>
+            <param name="id">The unique identifier of the model.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> that represents the asynchronous operation.
+            The result is the model corresponding to the specified ID, or <c>null</c> if not found.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.FindByNameAndProviderAsync(System.String,System.String)">
+            <summary>
+            Asynchronously retrieves a model by its index name and provider name.
+            </summary>
+            <param name="indexName">The name of the index to retrieve.</param>
+            <param name="providerName">The name of the provider associated with the index.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> that represents the asynchronous operation.
+            The result is the <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> corresponding to the specified index and provider, or <c>null</c> if not found.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.GetAllAsync">
+            <summary>
+            Asynchronously retrieves a list of all models.
+            </summary>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> that represents the asynchronous operation.
+            The result is an <see cref="T:System.Collections.Generic.IEnumerable`1"/> containing all models.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.PageAsync``1(System.Int32,System.Int32,``0)">
+            <summary>
+            Asynchronously retrieves a paginated list of models.
+            </summary>
+            <typeparam name="TQuery">The type of the query context used for filtering, sorting, and other query options.</typeparam>
+            <param name="page">The page number of the results to retrieve.</param>
+            <param name="pageSize">The number of results per page.</param>
+            <param name="context">The query context containing filtering, sorting, and other parameters.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> that represents the asynchronous operation.
+            The result is a <see cref="T:OrchardCore.Abstractions.Indexing.PageResult`1"/> containing the paginated query results.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.DeleteAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously deletes the specified model.
+            </summary>
+            <param name="indexProfile">The model to be deleted.</param>
+            <returns>
+            A <see cref="T:System.Boolean"/> that represents the asynchronous operation.
+            The result is <c>true</c> if the deletion was successful, <c>false</c> otherwise.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.NewAsync(System.String,System.String,System.Text.Json.Nodes.JsonNode)">
+            <summary>
+            Asynchronously creates a new model with optional additional data.
+            </summary>
+            <param name="providerName">The provider name this model belongs to.</param>
+            <param name="type">The type of the data source.</param>
+            <param name="data">Optional additional data associated with the model. Defaults to <c>null</c>.</param>
+            <returns>
+            A <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> that represents the asynchronous operation.
+            The result is the newly created model.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.CreateAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously creates the given model.
+            </summary>
+            <param name="indexProfile">The model to be created.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask"/> that represents the asynchronous operation. No result is returned.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.UpdateAsync(OrchardCore.Indexing.Models.IndexProfile,System.Text.Json.Nodes.JsonNode)">
+            <summary>
+            Asynchronously updates the specified model with optional additional data.
+            </summary>
+            <param name="indexProfile">The model to be updated.</param>
+            <param name="data">Optional additional data to update the model with. Defaults to <c>null</c>.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask"/> that represents the asynchronous operation. No result is returned.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.ValidateAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously validates the specified model.
+            </summary>
+            <param name="indexProfile">The model to be validated.</param>
+            <returns>
+            An asynchronous validation operation.
+            The result is a <see cref="T:OrchardCore.Infrastructure.Entities.ValidationResultDetails"/> indicating whether the model is valid.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.GetByProviderAsync(System.String)">
+            <summary>
+            Asynchronously retrieves all models associated with the specified source.
+            </summary>
+            <param name="providerName">The source of the models. Must not be <c>null</c> or empty.</param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.IEnumerable`1"/> representing the asynchronous operation.
+            The result is a collection of models associated with the given source.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.GetAsync(System.String,System.String)">
+            <summary>
+            Asynchronously retrieves all models associated with the specified source.
+            </summary>
+            <param name="providerName">The source of the models. Must not be <c>null</c> or empty.</param>
+            <param name="type">The implementation type of the index. Must not be <c>null</c> or empty.</param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.IEnumerable`1"/> representing the asynchronous operation.
+            The result is a collection of models associated with the given source.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.SynchronizeAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously synchronizes the specified index entity.
+            </summary>
+            <param name="indexProfile">The index entity to synchronize.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.Task"/> that represents the asynchronous operation.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.ResetAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously resets the specified index entity.
+            </summary>
+            <param name="indexProfile">The index entity to reset.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.Task"/> that represents the asynchronous operation.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileManager.FindByNameAsync(System.String)">
+            <summary>
+            Asynchronously retrieves a model by its unique name.
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.FindByIdAsync(System.String)">
+            <summary>
+            Asynchronously retrieves a model by its unique identifier.
+            </summary>
+            <param name="id">The unique identifier of the model. Must not be <c>null</c> or empty.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> representing the asynchronous operation.
+            The result is the model if found, or <c>null</c> if no matching model exists in the store.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.FindByIndexNameAndProviderAsync(System.String,System.String)">
+            <summary>
+            Asynchronously retrieves a model by its index name and provider name.
+            </summary>
+            <param name="indexName">The name of the index. Must not be <c>null</c> or empty.</param>
+            <param name="providerName">The name of the provider. Must not be <c>null</c> or empty.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> representing the asynchronous operation.
+            The result is the <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> if found, or <c>null</c> if no matching model exists in the store.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.GetAllAsync">
+            <summary>
+            Asynchronously retrieves all models from the store.
+            </summary>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> representing the asynchronous operation.
+            The result is an <see cref="T:System.Collections.Generic.IEnumerable`1"/> containing all models in the store.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.PageAsync``1(System.Int32,System.Int32,``0)">
+            <summary>
+            Asynchronously retrieves a paginated list of models based on the specified pagination and filtering parameters.
+            </summary>
+            <typeparam name="TQuery">The type of the query context used for filtering, sorting, and other query options.</typeparam>
+            <param name="page">The page number to retrieve (1-based index).</param>
+            <param name="pageSize">The number of models to retrieve per page.</param>
+            <param name="context">The query context containing filtering, sorting, and search parameters. Can be <c>null</c>.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> representing the asynchronous operation.
+            The result is a <see cref="T:OrchardCore.Abstractions.Indexing.PageResult`1"/> containing the models for the requested page, along with pagination metadata.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.DeleteAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously deletes the specified model from the store.
+            </summary>
+            <param name="indexProfile">The model to delete. Must not be <c>null</c>.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask`1"/> representing the asynchronous operation.
+            The result is <c>true</c> if the deletion was successful, <c>false</c> if the model does not exist or could not be deleted.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.CreateAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously creates the specified model in the store.
+            </summary>
+            <param name="indexProfile">The model to create. Must not be <c>null</c>.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask"/> representing the asynchronous operation. No result is returned.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.UpdateAsync(OrchardCore.Indexing.Models.IndexProfile)">
+            <summary>
+            Asynchronously updates the specified model in the store.
+            </summary>
+            <param name="indexProfile">The model to update. Must not be <c>null</c>.</param>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask"/> representing the asynchronous operation. No result is returned.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.SaveChangesAsync">
+            <summary>
+            Asynchronously saves all pending changes in the store.
+            </summary>
+            <returns>
+            A <see cref="T:System.Threading.Tasks.ValueTask"/> representing the asynchronous operation. No result is returned.
+            </returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.GetByProviderAsync(System.String)">
+            <summary>
+            Asynchronously finds data sources by the given provider-name.
+            </summary>
+            <param name="providerName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.GetByTypeAsync(System.String)">
+            <summary>
+            Asynchronously finds data sources by the given type.
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.GetAsync(System.String,System.String)">
+            <summary>
+            Asynchronously finds data sources by the given provider-name and type.
+            </summary>
+            <param name="providerName"></param>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OrchardCore.Indexing.IIndexProfileStore.FindByNameAsync(System.String)">
+            <summary>
+            Retrieves an existing <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> by its unique display name.
+            </summary>
+            <returns>
+            The <see cref="T:OrchardCore.Indexing.Models.IndexProfile"/> if found; otherwise, <c>null</c>.
+            </returns>
+            <remarks>
+            Used to ensure that no other index entity exists with the same display name.
+            </remarks>
+        </member>
+        <member name="P:OrchardCore.Indexing.Models.CreateIndexingTaskContext.RecordId">
+            <summary>
+            The id of the record that is represented by the <see cref="T:OrchardCore.Indexing.RecordIndexingTask"/> instance.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.Models.CreateIndexingTaskContext.Category">
+            <summary>
+            The category to which this record belongs.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.Models.CreateIndexingTaskContext.Type">
+            <summary>
+            The type of task.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.Models.IndexProfile.Name">
+            <summary>
+            A unique name for the index.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.Models.IndexProfile.IndexFullName">
+            <summary>
+            This is the index name that is used by the provider which may contains
+            prefixes like tenant name or predefined constant.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.RecordIndexingTask.Id">
+            <summary>
+            The unique identifier of the <see cref="T:OrchardCore.Indexing.RecordIndexingTask"/>.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.RecordIndexingTask.RecordId">
+            <summary>
+            The id of the record that is represented by the <see cref="T:OrchardCore.Indexing.RecordIndexingTask"/> instance.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.RecordIndexingTask.Category">
+            <summary>
+            The category to which this record belongs.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.RecordIndexingTask.CreatedUtc">
+            <summary>
+            The <see cref="T:System.DateTime"/> value the task was created.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Indexing.RecordIndexingTask.Type">
+            <summary>
+            The type of task.
+            </summary>
+        </member>
+    </members>
+</doc>

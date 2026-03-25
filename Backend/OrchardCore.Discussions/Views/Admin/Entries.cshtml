@@ -1,0 +1,88 @@
+@model OrchardCore.Discussions.Controllers.TopicEntriesViewModel
+
+<h1>@T["Entries for: {0}", Model.TopicTitle]</h1>
+
+<p>
+    <a href="@Url.Action("Index", "Admin", new { area = "OrchardCore.Discussions" })" class="btn btn-sm btn-outline-secondary">
+        &larr; @T["Back to Topics"]
+    </a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>@T["Author"]</th>
+            <th>@T["Content"]</th>
+            <th>@T["Votes"]</th>
+            <th>@T["Status"]</th>
+            <th>@T["Actions"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var entry in Model.Entries)
+        {
+            <tr class="@(entry.ModerationStatus == OrchardCore.Discussions.Models.ModerationStatus.Flagged ? "table-warning" : "")
+                       @(entry.ModerationStatus == OrchardCore.Discussions.Models.ModerationStatus.Hidden ? "table-danger" : "")">
+                <td>@entry.EntryNumber</td>
+                <td>@entry.Author</td>
+                <td>
+                    <div style="max-width: 400px; overflow: hidden; text-overflow: ellipsis;">
+                        @(entry.Body?.Length > 200 ? entry.Body[..200] + "..." : entry.Body)
+                    </div>
+                </td>
+                <td>
+                    <span class="text-success">+@entry.Upvotes</span> /
+                    <span class="text-danger">-@entry.Downvotes</span>
+                </td>
+                <td>
+                    @switch (entry.ModerationStatus)
+                    {
+                        case OrchardCore.Discussions.Models.ModerationStatus.Published:
+                            <span class="badge bg-success">@T["Published"]</span>
+                            break;
+                        case OrchardCore.Discussions.Models.ModerationStatus.Flagged:
+                            <span class="badge bg-warning text-dark">@T["Flagged"]</span>
+                            break;
+                        case OrchardCore.Discussions.Models.ModerationStatus.Hidden:
+                            <span class="badge bg-danger">@T["Hidden"]</span>
+                            break;
+                    }
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        @if (entry.ModerationStatus != OrchardCore.Discussions.Models.ModerationStatus.Published)
+                        {
+                            <form asp-action="Moderate" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="contentItemId" value="@entry.ContentItemId" />
+                                <input type="hidden" name="newStatus" value="1" />
+                                <input type="hidden" name="returnUrl" value="@Url.Action("Entries", "Admin", new { area = "OrchardCore.Discussions", id = Model.TopicId })" />
+                                <button type="submit" class="btn btn-outline-success">@T["Publish"]</button>
+                            </form>
+                        }
+                        @if (entry.ModerationStatus != OrchardCore.Discussions.Models.ModerationStatus.Hidden)
+                        {
+                            <form asp-action="Moderate" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="contentItemId" value="@entry.ContentItemId" />
+                                <input type="hidden" name="newStatus" value="3" />
+                                <input type="hidden" name="returnUrl" value="@Url.Action("Entries", "Admin", new { area = "OrchardCore.Discussions", id = Model.TopicId })" />
+                                <button type="submit" class="btn btn-outline-warning">@T["Hide"]</button>
+                            </form>
+                        }
+                        <form asp-action="Delete" asp-route-id="@entry.ContentItemId" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger"
+                                    onclick="return confirm('@T["Delete this entry permanently?"]')">
+                                @T["Delete"]
+                            </button>
+                        </form>
+                        <a href="@Url.Action("Edit", "Admin", new { area = "OrchardCore.Contents", contentItemId = entry.ContentItemId })"
+                           class="btn btn-outline-primary">@T["Edit"]</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

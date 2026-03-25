@@ -1,0 +1,99 @@
+@model List<OrchardCore.Discussions.Controllers.TopicModerationViewModel>
+
+<h1>@T["Discussion Moderation"]</h1>
+
+<div class="mb-3">
+    <div class="btn-group" role="group">
+        <a href="@Url.Action("Index", "Admin", new { area = "OrchardCore.Discussions" })"
+           class="btn btn-sm @(ViewBag.CurrentStatus == null ? "btn-primary" : "btn-outline-secondary")">
+            @T["All"]
+        </a>
+        <a href="@Url.Action("Index", "Admin", new { area = "OrchardCore.Discussions", status = "Published" })"
+           class="btn btn-sm @(ViewBag.CurrentStatus == "Published" ? "btn-success" : "btn-outline-secondary")">
+            @T["Published"]
+        </a>
+        <a href="@Url.Action("Index", "Admin", new { area = "OrchardCore.Discussions", status = "Flagged" })"
+           class="btn btn-sm @(ViewBag.CurrentStatus == "Flagged" ? "btn-warning" : "btn-outline-secondary")">
+            @T["Flagged"]
+        </a>
+        <a href="@Url.Action("Index", "Admin", new { area = "OrchardCore.Discussions", status = "Hidden" })"
+           class="btn btn-sm @(ViewBag.CurrentStatus == "Hidden" ? "btn-danger" : "btn-outline-secondary")">
+            @T["Hidden"]
+        </a>
+    </div>
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>@T["Title"]</th>
+            <th>@T["Author"]</th>
+            <th>@T["Entries"]</th>
+            <th>@T["Status"]</th>
+            <th>@T["Open"]</th>
+            <th>@T["Created"]</th>
+            <th>@T["Actions"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var topic in Model)
+        {
+            <tr>
+                <td>
+                    <a href="@Url.Action("Entries", "Admin", new { area = "OrchardCore.Discussions", id = topic.ContentItemId })">
+                        @topic.Title
+                    </a>
+                    @if (topic.IsPinned) { <span class="badge bg-info">@T["Pinned"]</span> }
+                </td>
+                <td>@topic.Author</td>
+                <td>@topic.EntryCount</td>
+                <td>
+                    @switch (topic.ModerationStatus)
+                    {
+                        case OrchardCore.Discussions.Models.ModerationStatus.Published:
+                            <span class="badge bg-success">@T["Published"]</span>
+                            break;
+                        case OrchardCore.Discussions.Models.ModerationStatus.Flagged:
+                            <span class="badge bg-warning text-dark">@T["Flagged"]</span>
+                            break;
+                        case OrchardCore.Discussions.Models.ModerationStatus.Hidden:
+                            <span class="badge bg-danger">@T["Hidden"]</span>
+                            break;
+                        case OrchardCore.Discussions.Models.ModerationStatus.Removed:
+                            <span class="badge bg-dark">@T["Removed"]</span>
+                            break;
+                    }
+                </td>
+                <td>
+                    <form asp-action="ToggleOpen" asp-route-id="@topic.ContentItemId" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm @(topic.IsOpen ? "btn-outline-success" : "btn-outline-danger")">
+                            @(topic.IsOpen ? T["Open"] : T["Closed"])
+                        </button>
+                    </form>
+                </td>
+                <td>@topic.CreatedUtc?.ToString("MMM d, yyyy")</td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <a href="@Url.Action("Entries", "Admin", new { area = "OrchardCore.Discussions", id = topic.ContentItemId })"
+                           class="btn btn-outline-primary">@T["Entries"]</a>
+                        <form asp-action="Delete" asp-route-id="@topic.ContentItemId" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger"
+                                    onclick="return confirm('@T["Are you sure you want to delete this topic?"]')">
+                                @T["Delete"]
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        @T["No topics found matching the selected filter."]
+    </div>
+}

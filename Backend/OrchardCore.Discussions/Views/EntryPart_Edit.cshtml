@@ -1,0 +1,29 @@
+@model OrchardCore.Discussions.ViewModels.EntryPartViewModel
+
+<fieldset class="mb-3">
+    <legend>@T["Entry Settings"]</legend>
+
+    <div class="mb-3">
+        <label asp-for="TopicId" class="form-label">@T["Topic ID"]</label>
+        <input asp-for="TopicId" class="form-control" placeholder="Content item ID of the parent topic" />
+        <span class="hint">@T["The content item ID of the topic this entry belongs to."]</span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Body" class="form-label">@T["Entry Content"]</label>
+        <textarea asp-for="Body" class="form-control" rows="8" placeholder="Entry text content..."></textarea>
+        <span class="hint">@T["The body content of this discussion entry."]</span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ModerationStatus" class="form-label">@T["Moderation Status"]</label>
+        <select asp-for="ModerationStatus" class="form-select">
+            <option value="0">@T["Draft"]</option>
+            <option value="1">@T["Published"]</option>
+            <option value="2">@T["Flagged"]</option>
+            <option value="3">@T["Hidden"]</option>
+            <option value="4">@T["Removed"]</option>
+        </select>
+        <span class="hint">@T["Control the visibility of this entry. Flagged entries are pending review."]</span>
+    </div>
+</fieldset>

@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OrchardCore.Discussions</name>
+    </assembly>
+    <members>
+        <member name="T:OrchardCore.Discussions.AdminMenu">
+            <summary>
+            Adds "Discussions" to the admin navigation menu.
+            Moderators and admins will see this in the left sidebar.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Controllers.AdminController">
+             <summary>
+             Admin controller for the Discussions module.
+            
+             Provides CMS admin panels for moderating discussions:
+             - View all topics with filtering by status (Published, Flagged, Hidden)
+             - View all entries for a topic with moderation actions
+             - Bulk moderation: hide, remove, or restore entries
+             - Close/reopen topics
+            
+             This is the key moderation layer. Admins and moderators can:
+             1. See flagged content that needs review
+             2. Edit or delete any entry regardless of author
+             3. Close topics to prevent new entries
+             4. Remove entire topics from public view
+             </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Drivers.CategoryPartDisplayDriver">
+            <summary>
+            Display driver for CategoryPart.
+            Admins manage categories (icon, color, sort order) from the CMS admin panel.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Drivers.EntryPartDisplayDriver">
+            <summary>
+            Display driver for EntryPart — renders edit/display views in the admin panel.
+            Moderators can edit entry content, change moderation status, and view vote counts.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Drivers.TopicPartDisplayDriver">
+            <summary>
+            Display driver for TopicPart — renders edit/display views in the admin panel.
+            This is how CMS administrators can edit topic properties like category, status, and pinning.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Endpoints.DiscussionEndpoints">
+             <summary>
+             REST API endpoints for the Discussions module.
+            
+             Design: All read endpoints are public (anonymous). Write endpoints require authentication
+             via the "Api" scheme (bearer token). This matches the mobile app's usage pattern where
+             browsing is anonymous but posting requires login.
+            
+             Endpoints:
+               GET  /api/discussions/categories          - List all categories
+               GET  /api/discussions/topics               - List topics (filterable by category)
+               GET  /api/discussions/topics/{id}          - Get topic with its entries
+               POST /api/discussions/topics               - Create a new topic
+               POST /api/discussions/entries              - Add entry to a topic
+               PUT  /api/discussions/entries/{id}/vote    - Vote on an entry
+               GET  /api/discussions/trending             - Get trending topics
+               GET  /api/discussions/user/{userId}/entries - Get entries by a user
+             </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Handlers.EntryPartHandler">
+            <summary>
+            Content handler for EntryPart.
+            Initializes default values for new entries.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Handlers.TopicPartHandler">
+            <summary>
+            Content handler for TopicPart.
+            Automatically sets default values when a topic is initialized
+            and handles lifecycle events for moderation tracking.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Indexing.EntryPartIndex">
+            <summary>
+            YesSql index for fast querying of entries by topic.
+            Enables efficient loading of all entries for a given topic with proper ordering.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Indexing.TopicPartIndex">
+            <summary>
+            YesSql index for fast querying of topics by category, status, and activity.
+            This enables efficient listing of topics filtered by category with proper sorting.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Migrations">
+             <summary>
+             Data migration for the Discussions module.
+             Creates content type definitions for Category, Topic, and Entry.
+            
+             Key design decision: Topics and Entries are separate content types rather than
+             a single "Post" type. This allows:
+             - Topics to be containers with metadata (category, open/closed, pinned)
+             - Entries to be individually moderated, voted on, and attributed
+             - The CMS admin to manage topics and entries independently
+             </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Models.CategoryPart">
+            <summary>
+            Attached to a content item to make it a discussion category.
+            Categories organize topics into browsable groups (e.g., Technology, Science, Culture).
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.CategoryPart.Icon">
+            <summary>
+            Icon name for display (SF Symbol name or similar).
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.CategoryPart.ColorHex">
+            <summary>
+            Hex color code for the category badge (e.g., "007AFF").
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.CategoryPart.SortOrder">
+            <summary>
+            Display order for sorting categories.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.CategoryPart.TopicCount">
+            <summary>
+            Denormalized topic count for performance.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Models.EntryPart">
+            <summary>
+            Attached to a content item to make it a discussion entry.
+            Entries belong to a topic and are authored by individual users.
+            This is the core content unit of the platform — users "add their flavor" through entries.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.EntryPart.TopicId">
+            <summary>
+            The topic this entry belongs to (content item ID of the parent Topic).
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.EntryPart.Body">
+            <summary>
+            The entry body content (plain text or markdown).
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.EntryPart.Upvotes">
+            <summary>
+            Net upvotes count.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.EntryPart.Downvotes">
+            <summary>
+            Net downvotes count.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.EntryPart.EntryNumber">
+            <summary>
+            Sequential entry number within the topic (e.g., #1, #2, #3...).
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.EntryPart.ModerationStatus">
+            <summary>
+            Moderation status for this individual entry.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.Models.TopicPart">
+            <summary>
+            Attached to a content item to make it a discussion topic.
+            Topics are containers that hold entries from multiple users.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.TopicPart.CategoryId">
+            <summary>
+            The category this topic belongs to (references a Category content item ID).
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.TopicPart.IsOpen">
+            <summary>
+            Whether this topic is currently open for new entries.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.TopicPart.IsPinned">
+            <summary>
+            Whether this topic is pinned to the top of its category.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.TopicPart.EntryCount">
+            <summary>
+            Total number of entries in this topic (denormalized for performance).
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.TopicPart.ViewCount">
+            <summary>
+            Total view count.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.Discussions.Models.TopicPart.ModerationStatus">
+            <summary>
+            Moderation status: Published, Flagged, Hidden, Removed.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.Discussions.DiscussionPermissions">
+             <summary>
+             Defines permissions for the Discussions module.
+            
+             Permission hierarchy:
+             - ManageDiscussions: Full control (admin) — create/edit/delete categories, topics, entries
+             - ModerateEntries: Can flag, hide, or remove entries and close topics (moderator)
+             - CreateTopics: Can create new topics (authenticated users)
+             - CreateEntries: Can add entries to existing topics (authenticated users)
+             - ViewDiscussions: Can read topics and entries (everyone including anonymous)
+             </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,23 @@
+@model OrchardCore.Discussions.ViewModels.CategoryPartViewModel
+
+<fieldset class="mb-3">
+    <legend>@T["Category Settings"]</legend>
+
+    <div class="mb-3">
+        <label asp-for="Icon" class="form-label">@T["Icon"]</label>
+        <input asp-for="Icon" class="form-control" placeholder="e.g. laptopcomputer, book, airplane" />
+        <span class="hint">@T["SF Symbol name or icon identifier used in the mobile app."]</span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ColorHex" class="form-label">@T["Color (Hex)"]</label>
+        <input asp-for="ColorHex" class="form-control" placeholder="e.g. 007AFF" maxlength="6" />
+        <span class="hint">@T["Hex color code for the category badge (without #)."]</span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SortOrder" class="form-label">@T["Sort Order"]</label>
+        <input asp-for="SortOrder" class="form-control" type="number" />
+        <span class="hint">@T["Lower numbers appear first in the category list."]</span>
+    </div>
+</fieldset>

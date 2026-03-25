@@ -1,0 +1,253 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OrchardCore.ContentTypes.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="T:OrchardCore.ContentTypes.AlterFieldContext">
+            <summary>
+            Data transfer object for altering a content field.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterFieldContext.PartName">
+            <summary>
+            Gets or sets the name of the part containing the field.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterFieldContext.FieldName">
+            <summary>
+            Gets or sets the technical name of the field.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterFieldContext.DisplayName">
+            <summary>
+            Gets or sets the display name of the field.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterFieldContext.Editor">
+            <summary>
+            Gets or sets the editor for the field.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterFieldContext.DisplayMode">
+            <summary>
+            Gets or sets the display mode for the field.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentTypes.AlterTypePartContext">
+            <summary>
+            Data transfer object for altering a content type part.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterTypePartContext.TypeName">
+            <summary>
+            Gets or sets the name of the content type.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterTypePartContext.PartDefinition">
+            <summary>
+            Gets or sets the content part definition.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterTypePartContext.PartName">
+            <summary>
+            Gets or sets the name of the part instance on the type.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterTypePartContext.DisplayName">
+            <summary>
+            Gets or sets the display name of the part.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterTypePartContext.Description">
+            <summary>
+            Gets or sets the description of the part.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterTypePartContext.Editor">
+            <summary>
+            Gets or sets the editor for the part.
+            </summary>
+        </member>
+        <member name="P:OrchardCore.ContentTypes.AlterTypePartContext.DisplayMode">
+            <summary>
+            Gets or sets the display mode for the part.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentTypes.Editors.ContentPartFieldDefinitionDisplayDriver">
+            <summary>
+            A concrete implementation of <see cref="T:OrchardCore.ContentTypes.Editors.ContentPartFieldDefinitionDisplayDriver"/> provides a driver for all field definitions.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentTypes.Editors.ContentPartFieldDefinitionDisplayDriver`1">
+            <summary>
+            A concrete implementation of <see cref="T:OrchardCore.ContentTypes.Editors.ContentPartFieldDefinitionDisplayDriver`1"/> provides a driver for field definitions
+            of the type <c>TField</c>.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentTypes.Editors.ContentTypePartDefinitionDisplayDriver`1">
+            <summary>
+            A concrete implementation of <see cref="T:OrchardCore.ContentTypes.Editors.ContentTypePartDefinitionDisplayDriver`1"/> provides a driver for part definitions
+            of the type <c>TPart</c>.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentTypes.Events.IContentDefinitionHandler">
+            <summary>
+            Defines methods for handling content definition events during the content type building process.
+            Implementations of this interface allow customization of content types, content parts, and fields 
+            before they are finalized in the content definition.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.Events.IContentDefinitionHandler.ContentTypeBuilding(OrchardCore.ContentTypes.Events.ContentTypeBuildingContext)">
+            <summary>
+            Invoked during the building of a content type.
+            Allows modifications or custom logic to be applied to the content type being created.
+            </summary>
+            <param name="context">The context for the content type being built.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.Events.IContentDefinitionHandler.ContentPartBuilding(OrchardCore.ContentTypes.Events.ContentPartBuildingContext)">
+            <summary>
+            Invoked during the building of a content part definition.
+            Allows modification or customization of content parts before they are finalized in the content definition.
+            </summary>
+            <param name="context">The context for the content part definition being built.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.Events.IContentDefinitionHandler.ContentTypePartBuilding(OrchardCore.ContentTypes.Events.ContentTypePartBuildingContext)">
+            <summary>
+            Invoked during the building of a part on a content type.
+            Enables modification or customization of the content part as it is attached to a content type.
+            </summary>
+            <param name="context">The context for the content type part being built.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.Events.IContentDefinitionHandler.ContentPartFieldBuilding(OrchardCore.ContentTypes.Events.ContentPartFieldBuildingContext)">
+            <summary>
+            Invoked during the building of a field on a content part.
+            Allows customization of fields added to content parts before the final definition is created.
+            </summary>
+            <param name="context">The context for the content part field being built.</param>
+        </member>
+        <member name="T:OrchardCore.ContentTypes.IContentDefinitionService">
+            <summary>
+            Provides a reusable service for content definition operations.
+            This interface provides methods that trigger content definition events and can be used across modules.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AddTypeAsync(System.String,System.String)">
+            <summary>
+            Creates a new content type with the specified name and display name.
+            </summary>
+            <param name="name">The technical name of the content type. If null or whitespace, it will be generated from the display name.</param>
+            <param name="displayName">The display name of the content type.</param>
+            <returns>The created content type definition.</returns>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.RemoveTypeAsync(System.String,System.Boolean)">
+            <summary>
+            Removes a content type.
+            </summary>
+            <param name="name">The technical name of the content type to remove.</param>
+            <param name="deleteContent">Whether to delete the associated content items.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AddPartToTypeAsync(System.String,System.String)">
+            <summary>
+            Adds a part to a content type.
+            </summary>
+            <param name="partName">The name of the part to add.</param>
+            <param name="typeName">The name of the content type to add the part to.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AddReusablePartToTypeAsync(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds a reusable part to a content type with a custom name.
+            </summary>
+            <param name="name">The custom name for the part instance.</param>
+            <param name="displayName">The display name for the part instance.</param>
+            <param name="description">The description for the part instance.</param>
+            <param name="partName">The name of the part definition to add.</param>
+            <param name="typeName">The name of the content type to add the part to.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.RemovePartFromTypeAsync(System.String,System.String)">
+            <summary>
+            Removes a part from a content type.
+            </summary>
+            <param name="partName">The name of the part to remove.</param>
+            <param name="typeName">The name of the content type to remove the part from.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AddPartAsync(System.String)">
+            <summary>
+            Creates a new content part definition.
+            </summary>
+            <param name="name">The technical name of the part to create.</param>
+            <returns>The created content part definition.</returns>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.RemovePartAsync(System.String)">
+            <summary>
+            Removes a content part definition.
+            </summary>
+            <param name="name">The technical name of the part to remove.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AddFieldToPartAsync(System.String,System.String,System.String)">
+            <summary>
+            Adds a field to a content part.
+            </summary>
+            <param name="fieldName">The technical name of the field.</param>
+            <param name="fieldTypeName">The type name of the field.</param>
+            <param name="partName">The name of the part to add the field to.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AddFieldToPartAsync(System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds a field to a content part with a display name.
+            </summary>
+            <param name="fieldName">The technical name of the field.</param>
+            <param name="displayName">The display name of the field.</param>
+            <param name="fieldTypeName">The type name of the field.</param>
+            <param name="partName">The name of the part to add the field to.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.RemoveFieldFromPartAsync(System.String,System.String)">
+            <summary>
+            Removes a field from a content part.
+            </summary>
+            <param name="fieldName">The name of the field to remove.</param>
+            <param name="partName">The name of the part to remove the field from.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AlterFieldAsync(OrchardCore.ContentTypes.AlterFieldContext)">
+            <summary>
+            Alters a field's settings in a content part.
+            </summary>
+            <param name="context">The context containing field alteration details.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AlterTypePartAsync(OrchardCore.ContentTypes.AlterTypePartContext)">
+            <summary>
+            Alters a type part's settings in a content type.
+            </summary>
+            <param name="context">The context containing type part alteration details.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AlterTypePartsOrderAsync(OrchardCore.ContentManagement.Metadata.Models.ContentTypeDefinition,System.String[])">
+            <summary>
+            Alters the order of parts in a content type.
+            </summary>
+            <param name="typeDefinition">The content type definition to alter.</param>
+            <param name="partNames">The ordered array of part names.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.AlterPartFieldsOrderAsync(OrchardCore.ContentManagement.Metadata.Models.ContentPartDefinition,System.String[])">
+            <summary>
+            Alters the order of fields in a content part.
+            </summary>
+            <param name="partDefinition">The content part definition to alter.</param>
+            <param name="fieldNames">The ordered array of field names.</param>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.GenerateContentTypeNameFromDisplayNameAsync(System.String)">
+            <summary>
+            Generates a unique content type name from a display name.
+            </summary>
+            <param name="displayName">The display name to generate from.</param>
+            <returns>A unique content type name.</returns>
+        </member>
+        <member name="M:OrchardCore.ContentTypes.IContentDefinitionService.GenerateFieldNameFromDisplayNameAsync(System.String,System.String)">
+            <summary>
+            Generates a unique field name from a display name within a part.
+            </summary>
+            <param name="partName">The name of the part containing the field.</param>
+            <param name="displayName">The display name to generate from.</param>
+            <returns>A unique field name.</returns>
+        </member>
+    </members>
+</doc>

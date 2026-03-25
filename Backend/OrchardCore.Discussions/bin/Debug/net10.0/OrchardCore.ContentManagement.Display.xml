@@ -1,0 +1,293 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OrchardCore.ContentManagement.Display</name>
+    </assembly>
+    <members>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldAlternatesFactory">
+            <summary>
+            Provides cached alternate patterns for content fields.
+            Alternates are computed once per unique field configuration and cached for reuse.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldAlternatesFactory.GetAlternates(OrchardCore.ContentManagement.Metadata.Models.ContentTypePartDefinition,OrchardCore.ContentManagement.Metadata.Models.ContentPartFieldDefinition,System.String,System.String)">
+            <summary>
+            Gets or creates cached alternates for a content field configuration.
+            </summary>
+            <param name="typePartDefinition">The content type part definition.</param>
+            <param name="partFieldDefinition">The content part field definition.</param>
+            <param name="shapeType">The shape type being rendered.</param>
+            <returns>A cached array of alternates.</returns>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldAlternatesFactory.FieldAlternatesCacheKey">
+            <summary>
+            Cache key for field alternates, using a readonly record struct for efficient hashing and equality.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldAlternatesFactory.FieldAlternatesCacheKey.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Cache key for field alternates, using a readonly record struct for efficient hashing and equality.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.UseDisplayDriver``1(OrchardCore.ContentManagement.ContentFieldOptionBuilder)">
+            <summary>
+            Register a display driver for use with a content field and all display modes and editors.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.UseDisplayDriver(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Type)">
+            <summary>
+            Register a display driver for use with a content field and all display modes and editors.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.UseDisplayDriver``1(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Func{System.String,System.Boolean})">
+            <summary>
+            Register a display driver for use with a content field and all display modes and editors.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.RemoveDisplayDriver``1(OrchardCore.ContentManagement.ContentFieldOptionBuilder)">
+            <summary>
+            Removes a display driver from all editors and display modes.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.RemoveDisplayDriver(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Type)">
+            <summary>
+            Removes a display driver from all editors and display modes.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.ForDisplayMode``1(OrchardCore.ContentManagement.ContentFieldOptionBuilder)">
+            <summary>
+            Registers a display driver for use with all display modes.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.ForDisplayMode``1(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific display mode.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.ForDisplayMode(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Type,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific display mode.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.ForEditor``1(OrchardCore.ContentManagement.ContentFieldOptionBuilder)">
+            <summary>
+            Registers a display driver for use with all editors.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.ForEditor(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Type)">
+            <summary>
+            Registers a display driver for use with a specific editor.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.ForEditor``1(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific editor.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentFieldServiceCollectionExtensions.ForEditor(OrchardCore.ContentManagement.ContentFieldOptionBuilder,System.Type,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific editor.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartAlternatesFactory">
+            <summary>
+            Provides cached alternate patterns for content parts.
+            Alternates are computed once per unique part configuration and cached for reuse.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartAlternatesFactory.GetAlternates(OrchardCore.ContentManagement.Metadata.Models.ContentTypePartDefinition,System.String,System.String)">
+            <summary>
+            Gets or creates cached alternates for a content part configuration.
+            </summary>
+            <param name="definition">The content type part definition.</param>
+            <param name="shapeType">The shape type being rendered.</param>
+            <returns>A cached array of alternates.</returns>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartAlternatesFactory.PartAlternatesCacheKey">
+            <summary>
+            Cache key for part alternates, using a readonly record struct for efficient hashing and equality.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartAlternatesFactory.PartAlternatesCacheKey.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Cache key for part alternates, using a readonly record struct for efficient hashing and equality.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartDisplayDriver`1">
+            <summary>
+            Any concrete implementation of this class can provide shapes for any content item which has a specific Part.
+            </summary>
+            <typeparam name="TPart"></typeparam>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartDisplayDriver`1.TempPrefix">
+            <summary>
+            Restores the previous prefix automatically.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.UseDisplayDriver``1(OrchardCore.ContentManagement.ContentPartOptionBuilder)">
+            <summary>
+            Register a display driver for use with a content part and all display modes and editors.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.UseDisplayDriver(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Type)">
+            <summary>
+            Register a display driver for use with a content part and all display modes and editors.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.RemoveDisplayDriver``1(OrchardCore.ContentManagement.ContentPartOptionBuilder)">
+            <summary>
+            Removes a display driver from all display modes and editors.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.RemoveDisplayDriver(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Type)">
+            <summary>
+            Removes a display driver from all display modes and editors.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForDisplayMode``1(OrchardCore.ContentManagement.ContentPartOptionBuilder)">
+            <summary>
+            Registers a display driver for use with all display modes.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForDisplayMode(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Type)">
+            <summary>
+            Registers a display driver for use with a specific display mode.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForDisplayMode``1(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific display mode.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForDisplayMode(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Type,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific display mode.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForEditor``1(OrchardCore.ContentManagement.ContentPartOptionBuilder)">
+            <summary>
+            Registers a display driver for use with all editors.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForEditor(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Type)">
+            <summary>
+            Registers a display driver for use with a specific editor.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForEditor``1(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific editor.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartServiceCollectionExtensions.ForEditor(OrchardCore.ContentManagement.ContentPartOptionBuilder,System.Type,System.Func{System.String,System.Boolean})">
+            <summary>
+            Registers a display driver for use with a specific editor.
+            This method will override previous registrations for the driver type,
+            and can be called multiple times safely, to reconfigure an existing driver.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartShapeAlternatesFactory">
+            <summary>
+            Provides cached alternate patterns for ContentPart shapes in ContentItemDisplayCoordinator.
+            Alternates are computed once per unique configuration and cached for reuse.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartShapeAlternatesFactory.GetDisplayAlternates(System.String,System.String,System.String,System.String,System.Boolean,System.String)">
+            <summary>
+            Gets or creates cached alternates for a ContentPart display shape.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentDisplay.ContentPartShapeAlternatesFactory.GetEditorAlternates(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Gets or creates cached alternates for a ContentPart_Edit shape.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentDisplay.IContentDisplayHandler">
+            <summary>
+            An implementation of <see cref="T:OrchardCore.ContentManagement.Display.ContentDisplay.IContentDisplayHandler"/> is able to take part in the rendering of
+            a <see cref="T:OrchardCore.ContentManagement.ContentItem"/> instance.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentItemDisplayCoordinator">
+            <summary>
+            Provides a concrete implementation of a display handler coordinating part, field and content item drivers.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentItemAlternatesFactory">
+            <summary>
+            Provides cached alternate patterns for ContentItem shapes.
+            Alternates are computed once per unique configuration and cached for reuse.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentItemAlternatesFactory.GetDisplayAlternates(System.String,System.Boolean,System.String,System.String,System.String)">
+            <summary>
+            Gets or creates cached alternates for a ContentItem display shape.
+            </summary>
+        </member>
+        <member name="M:OrchardCore.ContentManagement.Display.ContentItemAlternatesFactory.GetEditorAlternates(System.String,System.Boolean,System.String,System.String)">
+            <summary>
+            Gets or creates cached alternates for a ContentItem editor shape.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.ContentItemDisplayManager">
+            <summary>
+            The default implementation of <see cref="T:OrchardCore.ContentManagement.Display.IContentItemDisplayManager"/>. It is used to render
+            <see cref="T:OrchardCore.ContentManagement.ContentItem"/> objects by leveraging any <see cref="T:OrchardCore.ContentManagement.Display.ContentDisplay.IContentDisplayHandler"/>
+            implementation. The resulting shapes are targeting the stereotype of the content item
+            to display.
+            </summary>
+        </member>
+        <member name="T:OrchardCore.ContentManagement.Display.IContentItemDisplayManager">
+            <summary>
+            Describes services responsible for displaying a content item. The result dynamic objects
+            are the Shape to render a <see cref="T:OrchardCore.ContentManagement.ContentItem"/>.
+            </summary>
+        </member>
+        <member name="M:ContentOrchardRazorHelperExtensions.ConsoleLog(OrchardCore.IOrchardHelper,System.Object)">
+            <summary>
+            Renders an object in the browser's console.
+            </summary>
+            <param name="orchardHelper">The <see cref="T:OrchardCore.IOrchardHelper"/>.</param>
+            <param name="content">The object to render.</param>
+            <returns>The encoded script rendering the object to the console.</returns>
+        </member>
+    </members>
+</doc>

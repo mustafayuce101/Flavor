@@ -1,0 +1,47 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = OrchardCore.Discussions
+build_property.RootNamespace = OrchardCore.Discussions
+build_property.ProjectDir = /Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[/Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions/Views/Admin/Entries.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRW50cmllcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions/Views/CategoryPart_Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcnlQYXJ0X0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions/Views/EntryPart_Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRW50cnlQYXJ0X0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions/Views/TopicPart_Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVG9waWNQYXJ0X0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/saitbedirhanpala/Desktop/MercorLastSprint/Mercor2/model_b/src/OrchardCore.Modules/OrchardCore.Discussions/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
